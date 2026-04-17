@@ -29,11 +29,11 @@ This document is a quick reference for all 11 OpenClaw skills that power JobAgen
 **Trigger phrases:**
 - "Search for jobs"
 - "Find new positions"
-- "Look for [role] jobs in Ontario"
+- "Look for [role] jobs in [your city/region]"
 
 **Key capabilities:**
-- Searches LinkedIn, Indeed Canada, eluta.ca, Job Bank (Government of Canada), and Glassdoor
-- Filters by location (Ontario, remote, hybrid)
+- Searches LinkedIn, Indeed, Glassdoor, Simplify, Wellfound, and optionally eluta.ca / Job Bank (Canada-only boards)
+- Filters by location (from `preferences.locations`), remote, hybrid
 - Filters by keywords, salary range, and experience level
 - Excludes companies on your blocklist
 - Deduplicates by URL before inserting into the `jobs` table

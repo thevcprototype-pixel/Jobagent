@@ -602,7 +602,7 @@ class RunWorker {
       if (/Frame was detached/i.test(raw)) {
         kind = 'anti_bot';
         lesson =
-          'Browser frame was detached during navigation — usually anti-bot scripts (LinkedIn protechts, reCAPTCHA enterprise) killing the page. Skip that board for this run and prefer Job Bank / Indeed / eluta first.';
+          'Browser frame was detached during navigation — usually anti-bot scripts (LinkedIn, reCAPTCHA enterprise) killing the page. Skip that board for this run and prefer lower anti-bot boards (Indeed, Simplify, Job Bank) first.';
       } else if (/snapshot.*500|\/snapshot.*Internal Server Error/i.test(raw)) {
         kind = 'snapshot_500';
         lesson =
@@ -818,12 +818,12 @@ class RunWorker {
     // "just keep using whatever page Chrome is on".
     const BOARD_URLS: Record<string, string> = {
       jobbank: 'https://www.jobbank.gc.ca/jobsearch/',
-      indeed: 'https://ca.indeed.com/',
+      indeed: 'https://www.indeed.com/',
       linkedin: 'https://www.linkedin.com/jobs/',
       eluta: 'https://www.eluta.ca/',
       simplify: 'https://simplify.jobs/',
       wellfound: 'https://wellfound.com/jobs',
-      glassdoor: 'https://www.glassdoor.ca/Job/',
+      glassdoor: 'https://www.glassdoor.com/Job/',
     };
     const board =
       typeof params.board === 'string' ? params.board.toLowerCase() : '';
@@ -832,7 +832,7 @@ class RunWorker {
         `- THIS RUN IS SCOPED TO A SINGLE BOARD: \`${board}\`. Your FIRST action MUST be navigate to ${BOARD_URLS[board]} — do NOT work on any other board in this run. If you find yourself on a different domain, your next action is navigate to the scoped board URL.`
       );
     }
-    lines.push('- Use ca.indeed.com (Canada), NOT in.indeed.com (India) or www.indeed.com. The target region for this agent is Ontario, Canada.');
+    lines.push('- Use www.indeed.com. Set location from `preferences.locations` — do NOT default to any country or region on your own.');
     lines.push('- Action schema is STRICT: every action must have `action` + `ref` (the ref from the MOST RECENT DOM snapshot). The runner does NOT accept `selector`, `xpath`, `css`, `:contains()`, `querySelector`, or any CSS-like string. If you emit `{"action":"click","selector":"button:contains(...)"}` it will fail. Valid shapes: `{"action":"click","ref":"e12"}`, `{"action":"type","ref":"e2","value":"..."}`, `{"action":"key","value":"Enter"}`, `{"action":"navigate","value":"https://..."}`, `{"action":"scroll","value":"down"}`.');
     lines.push('- If you do not have a usable ref for what you want to click, DO NOT retry the same failed action with a guessed selector. Instead: scroll to make the element visible OR emit a fresh snapshot/navigate step, then act on a ref from the new snapshot.');
     lines.push('- `fail` is reserved for cases where the task itself is impossible (e.g. preferences are missing and cannot be inferred). It is NOT for "wrong starting page", "page is loading", "I do not see what I expected" — for any of those, take the next action (navigate, wait, scroll, click).');

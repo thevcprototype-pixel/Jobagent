@@ -31,7 +31,7 @@ const FIELDS: FieldDef[] = [
     key: "locations",
     label: "Locations",
     type: "text",
-    placeholder: "e.g. Ontario, Canada",
+    placeholder: "e.g. London, UK or New York, NY",
     section: "Job Search",
   },
   {

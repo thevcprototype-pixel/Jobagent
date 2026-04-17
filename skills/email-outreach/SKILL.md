@@ -109,7 +109,7 @@ Compose a concise, professional email following these principles:
 - Professional but warm, not stiff or robotic
 - Confident without being arrogant
 - Concise: the entire email should be 100-150 words maximum
-- Appropriate for the Ontario/Canadian professional context (polite, not overly casual)
+- Appropriate for professional outreach in your region (polite, not overly casual)
 - Never use phrases like "I'm the perfect candidate" or "you'd be lucky to have me"
 - No buzzword soup ("synergistic paradigm-shifting thought leader")
 

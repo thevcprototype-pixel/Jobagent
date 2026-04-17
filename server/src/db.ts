@@ -243,7 +243,7 @@ function migrateSchema(db: Database.Database): void {
 function seedDefaults(db: Database.Database): void {
   const defaults: Record<string, string> = {
     job_titles: '',
-    locations: 'Ontario, Canada',
+    locations: '',
     remote_preference: '',
     salary_min: '',
     keywords: '',

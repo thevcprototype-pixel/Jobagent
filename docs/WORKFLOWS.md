@@ -14,9 +14,9 @@ The primary workflow for finding and applying to jobs.
 
 1. Reads your preferences (target roles, skills, salary range, location preferences, score thresholds).
 2. **Portal scan first** — if any portals are configured via the Portals page, `portal-scanner` hits them directly (Greenhouse, Lever, Ashby, BambooHR) before touching the boards.
-3. Searches configured job boards (LinkedIn, Indeed Canada, eluta.ca, Job Bank, Glassdoor) for matching positions.
+3. Searches configured job boards (LinkedIn, Indeed, Glassdoor, Simplify, Wellfound, and optionally eluta.ca / Job Bank) for matching positions.
 4. Filters results by:
-   - Location: Ontario-based or remote-friendly positions
+   - Location: matches `preferences.locations` or remote-friendly positions
    - Keywords: matches against your skills and target roles
    - Excluded companies: skips any companies on your blocklist
    - Recency: prioritizes postings from the last 24-48 hours
@@ -70,7 +70,7 @@ Deep-dives into a specific company to find contacts and prepare outreach.
 1. Takes a company name as input.
 2. Searches LinkedIn for hiring managers and recruiters at that company, filtered by:
    - Job titles: Recruiter, Talent Acquisition, Hiring Manager, Engineering Manager, etc.
-   - Location: Ontario or Canada
+   - Location: from `preferences.locations`
 3. Cross-references contacts using Apollo (if available) for email addresses.
 4. Saves all discovered contacts to the database with:
    - Name, title, LinkedIn profile URL
@@ -92,7 +92,7 @@ Combines all workflows into a single end-to-end run.
 **Sequence:**
 
 1. **Portal scan** -- `portal-scanner` hits configured ATS endpoints first (fast and cheap).
-2. **Job search** -- board scrape across LinkedIn, Indeed Canada, eluta.ca, Job Bank, Glassdoor.
+2. **Job search** -- board scrape across LinkedIn, Indeed, Glassdoor, Simplify, Wellfound (+ eluta/Job Bank if targeting Canada).
 3. **Score + liveness** -- batch score new jobs, drop expired/ghost listings.
 4. **Tailor + apply** -- highest `fit_score` first, up to the daily apply limit.
 5. **Tracker update** -- record every attempt, success, and skip.

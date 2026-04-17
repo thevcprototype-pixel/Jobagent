@@ -37,7 +37,7 @@
 - **Backend:** Node.js, Express 4, TypeScript, better-sqlite3, multer, pdf-parse
 - **LLM:** OpenAI-compatible API (Ollama, LM Studio, or cloud)
 - **Browser Automation:** OpenClaw with local LLM
-- **Target Region:** Ontario, Canada
+- **Target Region:** Configured via `preferences.locations` (region-agnostic)
 
 ## Commands
 

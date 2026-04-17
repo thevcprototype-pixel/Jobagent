@@ -78,7 +78,7 @@ export default function ProfilePage() {
           if (timerRef.current) clearTimeout(timerRef.current);
           saveMut.mutate(content);
         }}
-        placeholder={`Example:\n\n## Summary\nSoftware engineer with 5 years of experience in full-stack development.\n\n## Technical Skills\n- Languages: TypeScript, Python, Go\n- Frontend: React, Next.js\n- Backend: Node.js, PostgreSQL\n- Cloud: AWS, Docker\n\n## Preferences\n- Looking for: Senior Software Engineer or Staff Engineer roles\n- Location: Ontario, Canada (remote preferred)\n- Salary: $120k+ CAD\n- Interested in: fintech, developer tools, SaaS\n- Avoid: crypto, defense contractors`}
+        placeholder={`Example:\n\n## Summary\nSoftware engineer with 5 years of experience in full-stack development.\n\n## Technical Skills\n- Languages: TypeScript, Python, Go\n- Frontend: React, Next.js\n- Backend: Node.js, PostgreSQL\n- Cloud: AWS, Docker\n\n## Preferences\n- Looking for: Senior Software Engineer or Staff Engineer roles\n- Location: [Your City, Country] (remote preferred)\n- Salary: [Your target]\n- Interested in: fintech, developer tools, SaaS\n- Avoid: crypto, defense contractors`}
         className="flex-1 min-h-[400px] bg-zinc-900 border border-zinc-800 text-sm text-zinc-200 placeholder-zinc-700 px-5 py-4 focus:outline-none focus:border-zinc-700 resize-none leading-relaxed font-mono"
       />
     </div>

@@ -54,12 +54,12 @@ function scoreLocation(job: JobRow): number {
     if (jobLoc.includes(pref) || pref.includes(jobLoc)) return 5;
   }
 
-  // Same province/state partial match
-  const provinces = ['ontario', 'british columbia', 'alberta', 'quebec'];
-  for (const prov of provinces) {
-    const jobInProv = jobLoc.includes(prov);
-    const prefInProv = prefList.some((p) => p.includes(prov));
-    if (jobInProv && prefInProv) return 4;
+  // Same region partial match — extract individual tokens from preferences
+  const regionTokens = prefList.flatMap((p) =>
+    p.toLowerCase().split(/[\s,]+/).filter((t) => t.length > 2)
+  );
+  for (const token of regionTokens) {
+    if (jobLoc.includes(token)) return 4;
   }
 
   return 2; // no match

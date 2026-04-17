@@ -77,7 +77,7 @@ Apollo is the primary source for professional contact data.
      - "Recruiter", "Talent Acquisition", "Technical Recruiter"
      - "Hiring Manager", "Engineering Manager", "VP Engineering"
      - "HR Manager", "People Operations"
-   - Set Location to Canada or Ontario if applicable
+   - Set Location to `preferences.locations` if applicable
 4. From the results, extract for each contact:
    - Full name
    - Job title
@@ -95,7 +95,7 @@ Supplement Apollo results with LinkedIn research.
 3. Use filters:
    - Current Company: target company
    - Title: "Recruiter", "Talent Acquisition", "Hiring Manager", "[Department] Manager"
-   - Location: Canada (or broader if the company is fully remote)
+   - Location: `preferences.locations` (or broader if the company is fully remote)
 4. From search results, extract:
    - Full name
    - Current title
@@ -115,7 +115,7 @@ Rank found contacts by usefulness:
 5. **Team members** in the target department (useful for referrals if connected)
 
 Prefer contacts who:
-- Are based in Ontario/Canada
+- Are based in or relevant to `preferences.locations`
 - Have recent activity (posted recently, active profile)
 - Are 1st or 2nd-degree LinkedIn connections
 - Have email addresses available
@@ -179,4 +179,4 @@ Suggest next steps: use `email-outreach` to contact them, or note if LinkedIn me
 - Respect "do not contact" signals on profiles
 - If a contact's information seems outdated (e.g., they no longer work at the company), note this and skip
 - Never store or expose sensitive personal information -- only professional contact details relevant to the job search
-- Comply with Ontario privacy norms: be transparent about intent if asked why you are reaching out
+- Be transparent about intent if asked why you are reaching out; comply with local privacy norms for your region

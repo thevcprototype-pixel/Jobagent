@@ -287,3 +287,76 @@ GPU for local LLM (optional):
 **CRLF in a shell script**
 - `.gitattributes` pins `.sh` files to LF — but if you edited one in a Windows
   editor that rewrote it, run `dos2unix file.sh` or re-checkout the file.
+
+---
+
+## Customizing for Your Location
+
+JobAgent is region-agnostic. All location-specific behaviour is driven by
+`preferences.locations` — set it once in the **Preferences** page and every
+skill uses it automatically.
+
+### 1. Set your location preference
+
+In the dashboard → **Preferences**, set **Locations** to your target market:
+
+```
+London, UK
+New York, NY
+Berlin, Germany
+Sydney, NSW, Australia
+```
+
+Comma-separate multiple regions if you're open to several:
+
+```
+Toronto, ON, Austin, TX
+```
+
+### 2. Choose the right job boards
+
+The default board list includes two **Canada-only** boards:
+- `jobbank` — [Job Bank (Government of Canada)](https://www.jobbank.gc.ca/)
+- `eluta` — [eluta.ca](https://www.eluta.ca/)
+
+If you're outside Canada, remove them from your workflow's `target_boards`
+list (Workflows page → edit the `daily-hunt` workflow params) and replace with
+boards relevant to your region. Common alternatives:
+
+| Region | Boards to add |
+|--------|--------------|
+| UK | `reed`, `totaljobs`, `cv-library` |
+| Australia | `seek`, `jora` |
+| Germany | `stepstone`, `xing` |
+| USA | `usajobs` (government), `dice` (tech) |
+
+These boards are not yet built into the default skill — see step 3 below.
+
+### 3. Adding a new board to `job-search`
+
+Each board is a short section in `skills/job-search/SKILL.md`. To add one:
+
+1. Open `skills/job-search/SKILL.md`.
+2. Copy an existing board section (e.g. the **Indeed** block).
+3. Paste it and update:
+   - The heading (e.g. `#### Reed`)
+   - The `Navigate to` URL
+   - The field names ("What" / "Where" — check the actual page)
+   - Any board-specific notes (login required, anti-bot level, etc.)
+4. Add the board key to the `options` list near the top of the file.
+5. Add the board's start URL to the `BOARD_URLS` map in
+   `server/src/services/run-worker.ts` so board-scoped runs can navigate
+   directly to it.
+
+That's all — no code changes needed beyond step 5.
+
+### 4. Adjust contact-finder and email-outreach
+
+`skills/contact-finder/SKILL.md` uses `preferences.locations` for LinkedIn
+filters automatically. If your region has a dominant local professional network
+other than LinkedIn (e.g. XING in Germany), add a new step to that skill
+following the same pattern as the LinkedIn section.
+
+`skills/email-outreach/SKILL.md` uses generic professional tone by default.
+If your region has specific norms (formal salutations, local language, etc.),
+add a note under the **Tone guidelines** section in that skill file.

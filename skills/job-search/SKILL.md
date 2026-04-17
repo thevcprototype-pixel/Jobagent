@@ -107,8 +107,9 @@ Build the search query set as follows:
    - If neither preferences nor resume yields any titles, STOP and emit:
      `{"type":"error","message":"job_titles not set in Preferences and no titles inferrable from active resume — ask the user to set them before searching"}`.
      Do not continue with a guessed query.
-3. Locations: use `preferences.locations` (default to "Ontario, Canada" only
-   if explicitly absent). Honor `preferences.remote_preference`.
+3. Locations: use `preferences.locations`. If empty, stop and emit:
+   `{"type":"error","message":"locations not set in Preferences — ask the user to set their target location before searching"}`.
+   Honor `preferences.remote_preference`.
 4. Filter out any company in `preferences.excluded_companies`.
 5. Append `preferences.keywords` to refine queries on each board.
 
@@ -139,9 +140,9 @@ board in the order below.
 Search boards in this order — easier-to-scrape boards first, anti-bot-heavy
 boards last so we get usable results even if the hard ones fail:
 
-1. Job Bank (Government of Canada) — no login, low anti-bot
-2. eluta.ca — light anti-bot
-3. Indeed Canada — moderate anti-bot
+1. Job Bank (jobbank.gc.ca) — Canada only, no login, low anti-bot
+2. eluta.ca — Canada only, light anti-bot
+3. Indeed — moderate anti-bot
 4. Simplify Jobs — usually fine
 5. Wellfound — moderate
 6. LinkedIn Jobs — heavy anti-bot, often detaches the page frame
@@ -184,16 +185,16 @@ location filters, and extract results.
 #### LinkedIn Jobs
 1. Navigate to `https://www.linkedin.com/jobs/`
 2. Enter the target job title into the search field
-3. Set location to "Ontario, Canada" or "Canada" depending on filter options
+3. Set location to `preferences.locations`
 4. Apply filters: Date Posted = Past Week, Remote/On-site as appropriate
 5. Scroll through results and extract listings
 6. For each listing extract: title, company name, location, salary range (if shown), job URL, and the first 2-3 lines of description
 7. Handle pagination by clicking "See more jobs" or scrolling to load additional results
 8. Stop after 3 pages or 75 listings, whichever comes first
 
-#### Indeed Canada
-1. Navigate to `https://ca.indeed.com/`
-2. Enter job title in the "What" field, "Ontario" in the "Where" field
+#### Indeed
+1. Navigate to `https://www.indeed.com/`
+2. Enter job title in the "What" field, `preferences.locations` in the "Where" field
 3. Sort by date to get newest postings
 4. Extract listing details: title, company, location, salary (if shown), URL, snippet
 5. Navigate through up to 3 pages of results
@@ -201,14 +202,14 @@ location filters, and extract results.
 #### eluta.ca
 1. Navigate to `https://www.eluta.ca/`
 2. Enter job title search terms
-3. Set location to Ontario if location filter is available
+3. Set location to `preferences.locations` if location filter is available
 4. Extract listings with available details
 5. Note: eluta.ca aggregates from employer career pages, so URLs may link to external sites
 
 #### Job Bank (Government of Canada)
 1. Navigate to `https://www.jobbank.gc.ca/jobsearch/`
 2. Enter job title keywords
-3. Set location filter to Ontario
+3. Set location filter to `preferences.locations`
 4. Use NOC code filters if the user has specified them in preferences
 5. Extract listings including NOC codes and salary ranges (Job Bank typically shows these)
 6. Navigate through up to 3 pages
@@ -216,19 +217,19 @@ location filters, and extract results.
 #### Simplify Jobs
 1. Navigate to `https://simplify.jobs/`
 2. Search using the user's target role keywords
-3. Filter by location for Canada/Ontario/Remote positions
+3. Filter by location using `preferences.locations` or Remote if applicable
 4. Extract available listing details
 5. Note which positions support one-click apply
 
 #### Glassdoor
-1. Navigate to `https://www.glassdoor.ca/Job/`
-2. Enter job title and set location to Ontario, Canada
+1. Navigate to `https://www.glassdoor.com/Job/`
+2. Enter job title and set location to `preferences.locations`
 3. Extract listings with any salary estimates Glassdoor provides
 4. Limit to 2 pages of results
 
 #### Wellfound (AngelList)
 1. Navigate to `https://wellfound.com/jobs`
-2. Search by role and filter for Canada or Remote
+2. Search by role and filter for `preferences.locations` or Remote
 3. Extract startup job listings with compensation details if shown
 4. Focus on roles that match the user's seniority level
 
