@@ -1,0 +1,32 @@
+# Normalize line endings on checkin; check out LF on all platforms.
+* text=auto eol=lf
+
+# Shell scripts must stay LF even on Windows checkouts.
+*.sh   text eol=lf
+*.bash text eol=lf
+
+# Windows batch/PowerShell stay CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files — never touch.
+*.db   binary
+*.sqlite binary
+*.sqlite3 binary
+*.pdf  binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.otf  binary
+*.zip  binary
+*.gz   binary

@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+dist/
+.venv/
+vendor/browser-agent/.venv/
+
+# Database
+storage/*.db
+storage/*.db-shm
+storage/*.db-wal
+
+# Uploaded files & personal data
+storage/resumes/*
+!storage/resumes/.gitkeep
+storage/*.pdf
+
+# Runtime / generated state
+storage/browser-agent.json
+storage/agent-data/
+storage/logs/
+data/
+vendor/browser-agent/data/
+vendor/browser-agent/scratch/
+
+# Secrets & environment
+.env
+*.env.local
+
+# Editor / OS
+*.log
+.DS_Store
+.claude/

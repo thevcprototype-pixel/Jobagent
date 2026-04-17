@@ -1,0 +1,25 @@
+{
+  "name": "jobagent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OpenClaw-based browser AI agent for automating job search and applications in Ontario, Canada",
+  "scripts": {
+    "dev:server": "npm run dev --prefix server",
+    "dev:dashboard": "npm run dev --prefix dashboard",
+    "dev": "concurrently --names server,dashboard --prefix-colors blue,green \"npm run dev:server\" \"npm run dev:dashboard\"",
+    "setup": "npm install && npm install --prefix server && npm install --prefix dashboard && npm run agent:install && npm run agent:install:python",
+    "agent:install": "node scripts/install-openclaw.mjs",
+    "agent:install:python": "node scripts/install-browser-agent.mjs",
+    "agent:test-run": "tsx server/src/services/agent-runner.ts --self-test",
+    "build": "npm run build --prefix dashboard",
+    "build:server": "npm run build --prefix server",
+    "start:server": "npm run start --prefix server",
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
